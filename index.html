@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student mark calculator</title>
+</head>
+<style>
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#container{
+    background-color: #ffffff;
+    border-radius: 20px;
+    width: 500px;
+    padding: 35px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+}
+
+#container:hover{
+    transform: translateY(-5px);
+}
+
+#text{
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 24px;
+}
+
+#tab{
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+#tab td{
+    padding: 12px 8px;
+    font-size: 16px;
+    color: #444;
+}
+
+input{
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+input:hover{
+    border-color: #764ba2;
+}
+
+input:focus{
+    border-color: #667eea;
+    box-shadow: 0 0 8px rgba(102,126,234,0.4);
+}
+
+button{
+    margin: 20px 10px 0;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover{
+    transform: scale(1.08);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+#result{
+    margin-top: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    min-height: 25px;
+}
+</style>
+<body>
+    <div id="container">
+        <div>
+            <h1 id="text">student mark calculator</h1>
+        </div>
+        <div>
+            <table id="tab">
+                <tr>
+                    <td>Tamil</td>
+                    <td><input type="text" id="tamil"></td>
+                </tr>
+                <tr>
+                    <td>English</td>
+                    <td><input type="text" id="english"></td>
+                </tr>
+                <tr>
+                    <td>Maths</td>
+                    <td><input type="text" id="maths"></td>
+                </tr>
+                <tr>
+                    <td>Science</td>
+                    <td><input type="text" id="science"></td>
+                </tr>   
+                <tr>
+                    <td>Social</td>
+                    <td><input type="text" id="social"></td>
+                </tr>
+            </table>
+        </div>
+        <div>
+            <button onclick="calculate()">calculate</button>
+            <button onclick="clearFields()">clear</button>
+        </div>
+        <div>
+            <p id="result"></p>
+        </div>
+    </div>
+</body>
+<script>
+    function calculate(){
+        a = document.getElementById("tamil");
+        b = document.getElementById("english");
+        c = document.getElementById("maths");
+        d = document.getElementById("science");
+        e = document.getElementById("social");
+        a=Number(a.value);
+        b=Number(b.value);
+        c=Number(c.value);
+        d=Number(d.value);
+        e=Number(e.value);
+        avg=(a+b+c+d+e)/5;
+        f=document.getElementById("result");
+        if(avg>=90){
+            f.innerHTML="average is "+avg+" grade is A";
+        }
+        else if(avg>=80){
+            f.innerHTML="average is "+avg+" grade is B";
+        }
+        else if(avg>=70){
+            f.innerHTML="average is "+avg+" grade is C";
+        }
+        else if(avg>=60){
+            f.innerHTML="average is "+avg+" grade is D";
+        }
+        else{
+            f.innerHTML="average is "+avg+" grade is F";
+        }
+    }
+    function clearFields(){
+        a=document.getElementById("tamil");
+        b=document.getElementById("english");
+        c=document.getElementById("maths");
+        d=document.getElementById("science");
+        e=document.getElementById("social");
+        f=document.getElementById("result");
+        a.value="";
+        b.value="";
+        c.value="";
+        d.value="";
+        e.value="";
+        f.innerHTML="";
+    }
+</script>
+</html>
